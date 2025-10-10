@@ -2,7 +2,7 @@
 import Link from "next/link";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import {axios} from "axios";
+import axios from "axios";
 
 export default function login() {
     const [user, setUser] = useState({
@@ -11,7 +11,7 @@ export default function login() {
         username: "",
     });
 
-    const onSignUp = async () => {
+    const onLogin = async () => {
        
     };
 
@@ -45,10 +45,10 @@ export default function login() {
                 />
 
                 <button
-                    onClick={onSignUp}
+                    onClick={onLogin}
                     className="w-full mt-6 bg-blue-600 text-white font-medium py-2.5 rounded-xl shadow-md transition-all duration-200 hover:bg-blue-700 hover:shadow-lg active:scale-95"
                 >
-                    Sign Up
+                    Log In
                 </button>
                 <p className="text-center text-gray-600 mt-6 text-sm">
                     Create an account?{" "}

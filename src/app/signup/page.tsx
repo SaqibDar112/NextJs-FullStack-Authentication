@@ -1,24 +1,50 @@
 "use client";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import {axios} from "axios";
+import axios from "axios";
+import toast from "react-hot-toast";
 
 export default function Signup() {
+
+    const router = useRouter();
+
+    const [buttonDisabled, setbuttonDisabled] = useState(false);
+    const [loading, setloading] = useState(false);
+
     const [user, setUser] = useState({
         email: "",
         password: "",
         username: "",
     });
 
+    useEffect(() => {
+        if (user.email.length > 0 && user.username.length > 0 && user.password.length > 0) {
+            setbuttonDisabled(false);
+        }
+        else {
+            setbuttonDisabled(true);
+        }
+    }, [user])
+
     const onSignUp = async () => {
-       
+        try {
+            setloading(true);
+            const response = await axios.post("/api/users/signup", user);
+            console.log("SignUp Successfully!", response.data);
+            router.push('/login');
+        } catch (error: any) {
+            console.log("SignUp Failed ", error.message);
+            toast.error(error.message);
+        } finally {
+            setloading(false);
+        }
     };
 
     return (
         <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 px-4">
             <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
-                <h1 className="text-2xl font-semibold text-center text-gray-800 mb-6">Create Account</h1>
+                <h1 className="text-2xl font-semibold text-center text-gray-800 mb-6">{loading ? "Processing..." : "Create an Account"}</h1>
 
                 <label htmlFor="username" className="block text-gray-600 mb-1 text-sm font-medium">
                     Username
@@ -58,9 +84,9 @@ export default function Signup() {
 
                 <button
                     onClick={onSignUp}
-                    className="w-full mt-6 bg-blue-600 text-white font-medium py-2.5 rounded-xl shadow-md transition-all duration-200 hover:bg-blue-700 hover:shadow-lg active:scale-95"
+                    className="w-full mt-6 bg-red-600 text-white font-medium py-2.5 rounded-xl shadow-md transition-all duration-200 hover:bg-blue-700 hover:shadow-lg active:scale-95"
                 >
-                    Sign Up
+                    {buttonDisabled ? "Fill all fields*" : "SignUp"}
                 </button>
                 <p className="text-center text-gray-600 mt-6 text-sm">
                     Already have an account?{" "}
