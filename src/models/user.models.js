@@ -29,4 +29,4 @@ const UserSchema = new Schema({
     verifyTokenExpiry: Date,
 }, { timestamps: true })
 
-export const User = mongoose.model.users || mongoose.model("users", UserSchema);
+export const User = mongoose.models.users || mongoose.model("users", UserSchema);
