@@ -2,6 +2,7 @@ import ConnectDB from "@/dbConfig/dbConfig";
 import {User} from "@/models/user.models.js";
 import { NextRequest,NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
+import { sendMail } from "@/helpers/mailer";
 
 ConnectDB()
 
@@ -31,7 +32,9 @@ export async function POST(request: NextRequest){
         const savedUser = await newUser.save();
         console.log(savedUser);
 
-
+        //send verification email
+        await sendMail({email,emailType:"VERIFY",userId: savedUser._id});
+        
         return NextResponse.json({status:201,message: "User created Successfully"})
         
     } catch (error:any) {
