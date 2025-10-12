@@ -11,7 +11,7 @@ export async function POST(req: NextRequest){
     try {
         const reqBody = await req.json()
         const {email, password}= reqBody;
-        console.log(reqBody)
+        console.log("Request Body : ",reqBody)
 
         const user = await User.findOne({email})
 
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest){
             email:user.email,
         }
         //create token
-        const token = await jwt.sign(tokenData,process.env.TOKEN_SECRET!,{expiresIn:"1d"})
+        const token = jwt.sign(tokenData, process.env.TOKEN_SECRET!, { expiresIn: "1d" })
 
         const response = NextResponse.json({
             message:"Login Successfully",
